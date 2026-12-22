@@ -155,7 +155,7 @@ details ol{padding-left:20px;margin:8px 0}
 
   <section class="card off" id="s2">
     <div class="step"><span class="no">2</span><h2>앉고 싶은 자리 5개 고르기</h2></div>
-    <p class="hint">배치도에서 자리를 누른 순서대로 1지망부터 채워져요. 한 번 더 누르면 빠져요. 다른 실의 자리도 섞어 고를 수 있어요.</p>
+    <p class="hint">배치도에서 자리를 누른 순서대로 1지망, 2지망…으로 선택돼요. 한 번 더 누르면 선택 해제돼요. 다른 실의 자리도 섞어 고를 수 있어요.</p>
     <p class="rooms-note">자습실은 <b>4곳</b>이에요. 아래 실 이름을 눌러 네 곳을 모두 둘러보세요.</p>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="mapbox">
@@ -402,7 +402,7 @@ function drawPicks() {
   const li = [];
   for (let i = 0; i < 5; i++) { const p = picks[i];
     li.push(p ? `<li class="has"><span class="rk">${i + 1}지망</span><span class="what">${p.room} ${String(p.seat).padStart(2, '0')}번</span><button class="x" data-i="${i}" aria-label="${i + 1}지망 빼기">×</button></li>`
-              : `<li><span class="rk">${i + 1}지망</span><span class="what">${i === picks.length ? "자리를 누르면 여기 들어가요" : "비어 있음"}</span></li>`); }
+              : `<li><span class="rk">${i + 1}지망</span><span class="what">${i === picks.length ? "자리를 누르면 여기에 선택돼요" : "비어 있음"}</span></li>`); }
   $('picks').innerHTML = li.join('');
   $('picks').querySelectorAll('.x').forEach(b => b.onclick = () => { if (closed) return; picks.splice(+b.dataset.i, 1); dirty = true; drawAll(); });
 }
