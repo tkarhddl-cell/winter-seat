@@ -369,13 +369,17 @@ function drawTabs() {
 }
 function goRoom(r) { room = r; seen.add(r); drawMap(); drawTabs(); updateSave(); }
 const seen = new Set([ROOMS[0]]);
+// 실을 바꿀 때 전 실 사진이 잠깐 남지 않게: 새 사진이 다 뜰 때까지 비워 둠
+function setPhoto(id, src, alt) { const im = $(id); if (im.getAttribute('src') === src) return; im.style.visibility = 'hidden'; im.onload = () => { im.style.visibility = ''; }; im.alt = alt; im.src = src; }
+// 사진 8장을 미리 받아 두기
+Object.values(PHOTO).forEach(k => { new Image().src = 'maps/in_' + k + '.jpg'; new Image().src = 'maps/door_' + k + '.jpg'; });
 function drawMap() {
   const i = ROOMS.indexOf(room), nx = ROOMS[(i + 1) % 4];
   $('roomName').textContent = `${room} · ${CAP[room]}석`;
   $('roomPos').textContent = `4곳 중 ${i + 1}번째`;
   $('nextRoom').textContent = `다음 실 보기: ${nx} →`;
   $('nextRoom').onclick = () => { goRoom(nx); $('tabs').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-  $('pin').src = 'maps/in_' + PHOTO[room] + '.jpg'; $('pin').alt = room + ' 안 사진'; $('pdoor').src = 'maps/door_' + PHOTO[room] + '.jpg'; $('foot').textContent = LAYOUT[room].foot;
+  setPhoto('pin', 'maps/in_' + PHOTO[room] + '.jpg', room + ' 안 사진'); setPhoto('pdoor', 'maps/door_' + PHOTO[room] + '.jpg', room + ' 입구 사진'); $('foot').textContent = LAYOUT[room].foot;
   $('map').innerHTML = svgRoom(room);
   $('map').querySelectorAll('.seat').forEach(g => {
     const n = +g.dataset.seat, i = picks.findIndex(p => p.room === room && p.seat === n);
