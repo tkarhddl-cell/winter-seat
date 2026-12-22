@@ -52,6 +52,7 @@ button{font:inherit;cursor:pointer}
 .rooms-note{margin:0 0 8px;font-size:15px}
 .room-photo{margin:0 0 8px}
 .room-photo img{display:block;width:100%;aspect-ratio:1000/559;object-fit:cover;border-radius:8px;background:var(--floor)}
+.room-photo img.door{aspect-ratio:558/354}
 .room-photo figcaption{font-size:13px;color:var(--ink3);margin-top:4px}
 #roomPos{font-size:13px;color:var(--ink3)}
 .nextroom{display:block;width:100%;min-height:48px;margin-top:8px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font-size:16px;font-weight:700}
@@ -160,9 +161,9 @@ details ol{padding-left:20px;margin:8px 0}
     <div class="mapbox">
       <div class="maphead"><h3 id="roomName"></h3><span id="roomPos"></span></div>
       <figure class="room-photo"><img id="pin" alt=""><figcaption>안에서 본 모습</figcaption></figure>
+      <figure class="room-photo"><img id="pdoor" alt="" class="door"><figcaption>입구</figcaption></figure>
       <div id="map"></div>
       <p class="legend"><b id="foot" style="color:var(--ink2);font-weight:600"></b><br>진한 선 = 바라보는 쪽 · 회색 막대 = 의자(앉는 쪽) · 번호는 책상에 붙은 노란 번호표와 같아요</p>
-      <details class="pics" id="pics"><summary id="picsSum">입구 사진 보기</summary><figure><img id="pdoor" alt="" loading="lazy"><figcaption>입구</figcaption></figure></details>
       <button class="nextroom" id="nextRoom"></button>
     </div>
     <ol class="picks" id="picks"></ol>
