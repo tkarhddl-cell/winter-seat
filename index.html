@@ -321,7 +321,7 @@ $('go').onclick = async () => {
   const r = await api({ a: 'load', id, bd });
   if (!r.ok) { $('m1').className = 'msg err'; $('m1').textContent = errText(r); $('go').disabled = false; return; }
   me = students.find(s => s.id === id); bdKeep = bd; $('bd').value = '';
-  $('meText').innerHTML = `<b>1학년 ${me.c}반 ${me.n}번 ${me.name}</b> 학생 확인됐어요`;
+  $('meText').innerHTML = `<b>1학년 ${me.c}반 ${me.n}번 ${me.name}</b> 학생 확인됐어요<br>뽑기 순번은 <b>${r.order}번</b>이에요 (${r.total}명 중)` + (r.order > 1 ? `<br><span style="font-size:14px">앞 순번 ${r.order - 1}명이 먼저 자리를 정해요. 인기 있는 자리만 고르면 다섯 자리가 모두 찰 수 있어요.</span>` : '');
   $('who').style.display = 'none'; $('meBox').style.display = '';
   $('s2').classList.remove('off'); $('s3').classList.remove('off');
   if (r.rec) { picks = r.rec.picks; rank = r.rec.roomRank; showDone(r.rec.savedAt, null, true); } else { picks = []; rank = []; $('done').classList.remove('on'); }
