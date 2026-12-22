@@ -156,7 +156,7 @@ details ol{padding-left:20px;margin:8px 0}
   <section class="card off" id="s2">
     <div class="step"><span class="no">2</span><h2>앉고 싶은 자리 5개 고르기</h2></div>
     <p class="hint">배치도에서 자리를 누른 순서대로 1지망, 2지망…으로 선택돼요. 한 번 더 누르면 선택 해제돼요. <span id="mixHint">다른 실의 자리도 섞어 고를 수 있어요.</span></p>
-    <p class="rooms-note" id="roomsNote">자습실은 <b>4곳</b>이에요. <b>야간자율학습</b> 하는 학생은 <b>해움실</b>, 나머지 학생은 <b>다함실·3학년진학상담실·지음실</b>에서 골라요. 본인 확인을 하면 내가 고를 수 있는 실만 보여요.</p>
+    <p class="rooms-note" id="roomsNote">자습실은 <b>4곳</b>이에요. <b>야간자율학습</b> 하는 학생은 <b>해움실·지음실</b> 두 곳에서, 나머지 학생은 네 곳 모두에서 골라요. 본인 확인을 하면 내가 고를 수 있는 실만 보여요.</p>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="mapbox">
       <div class="maphead"><h3 id="roomName"></h3><span id="roomPos"></span></div>
@@ -182,7 +182,7 @@ details ol{padding-left:20px;margin:8px 0}
     <summary>자리는 이렇게 정해져요</summary>
     <ol>
       <li>뽑기 순번은 자습 시간(50점)과 지트랙 점수(50점)를 더해 정했어요.</li>
-      <li>야간자율학습 하는 학생은 해움실 안에서, 나머지 학생은 다함실·3학년진학상담실·지음실 안에서 따로 정해요.</li>
+      <li>야간자율학습 하는 학생은 해움실·지음실에서만 골라요. 나머지 학생은 네 곳 모두에서 골라요.</li>
       <li>1번 학생부터 차례로, 1지망부터 5지망까지 보고 아직 비어 있는 첫 자리에 앉아요.</li>
       <li>다섯 자리가 모두 찼으면 실 순위 1순위 실부터 보고, 빈자리가 있는 첫 실의 가장 작은 번호 자리에 앉아요.</li>
       <li>마감까지 신청하지 않으면, 신청한 학생이 모두 정해진 뒤 순번대로 남은 자리에 앉아요.</li>
@@ -287,7 +287,7 @@ function svgRoom(name) {
 
 // ── 상태 ──
 const $ = id => document.getElementById(id);
-const NOTE0 = '자습실은 <b>4곳</b>이에요. <b>야간자율학습</b> 하는 학생은 <b>해움실</b>, 나머지 학생은 <b>다함실·3학년진학상담실·지음실</b>에서 골라요. 본인 확인을 하면 내가 고를 수 있는 실만 보여요.';
+const NOTE0 = '자습실은 <b>4곳</b>이에요. <b>야간자율학습</b> 하는 학생은 <b>해움실·지음실</b> 두 곳에서, 나머지 학생은 네 곳 모두에서 골라요. 본인 확인을 하면 내가 고를 수 있는 실만 보여요.';
 let VIS = ROOMS.slice(), RANKR = ROOMS.slice();
 let paused = false, students = [], me = null, bdKeep = '', picks = [], rank = [], room = ROOMS[0], deadline = null, skew = 0, closed = false, dirty = false;
 
@@ -349,9 +349,9 @@ $('go').onclick = async () => {
   me = students.find(s => s.id === id); bdKeep = bd; $('bd').value = '';
   $('meText').innerHTML = `<b>1학년 ${me.c}반 ${me.n}번 ${me.name}</b> 학생 확인됐어요<br>뽑기 순번은 <b>${r.order}번</b>이에요 (${r.total}명 중)` + (r.order > 1 ? `<br><span style="font-size:14px">앞 순번 ${r.order - 1}명이 먼저 자리를 정해요. 인기 있는 자리만 고르면 다섯 자리가 모두 찰 수 있어요.</span>` : '');
   VIS = r.rooms || ROOMS.slice(); RANKR = VIS.length > 1 ? VIS.slice() : []; room = VIS[0]; seen.clear(); seen.add(room);
-  $('meText').innerHTML += r.yaja ? '<br>야간자율학습을 하는 학생이라 <b>해움실</b>에서 자리를 골라요.' : '<br><b>다함실·3학년진학상담실·지음실</b> 세 곳에서 자리를 골라요. (해움실은 야간자율학습 학생 자리예요)';
+  $('meText').innerHTML += r.yaja ? '<br>야간자율학습을 하는 학생이라 <b>해움실·지음실</b> 두 곳에서 자리를 골라요.' : '<br><b>네 곳 모두</b>에서 자리를 고를 수 있어요.';
   if (r.redo) $('meText').innerHTML += '<br><b style="color:#A23A1A">자리 고르는 방식이 바뀌어서 전에 낸 신청이 지워졌어요. 다시 골라 저장해 주세요.</b>';
-  $('roomsNote').innerHTML = r.yaja ? '야간자율학습 학생은 <b>해움실</b>에서 자리 5개를 골라요.' : '내가 고를 수 있는 실은 <b>3곳</b>이에요. 실 이름을 눌러 세 곳을 모두 둘러보세요.';
+  $('roomsNote').innerHTML = r.yaja ? '내가 고를 수 있는 실은 <b>해움실·지음실 2곳</b>이에요. 두 곳을 모두 둘러보세요.' : '내가 고를 수 있는 실은 <b>4곳</b>이에요. 실 이름을 눌러 네 곳을 모두 둘러보세요.';
   $('s3').style.display = RANKR.length ? '' : 'none'; $('mixHint').style.display = VIS.length > 1 ? '' : 'none';
   $('who').style.display = 'none'; $('meBox').style.display = '';
   $('s2').classList.remove('off'); $('s3').classList.remove('off');
