@@ -334,7 +334,12 @@ $('go').onclick = async () => {
   $('who').style.display = 'none'; $('meBox').style.display = '';
   $('s2').classList.remove('off'); $('s3').classList.remove('off');
   if (r.rec) { picks = r.rec.picks; rank = r.rec.roomRank; showDone(r.rec.savedAt, null, true); } else { picks = []; rank = []; $('done').classList.remove('on'); }
-  dirty = false; drawAll();
+  const dr = draftGet();
+  let restored = false;
+  if (dr && (!r.rec || dr.at > Date.parse(r.rec.savedAt)) && (dr.picks.length || dr.rank.length)) { picks = dr.picks; rank = dr.rank; restored = true; }
+  try { history.pushState({ stay: 1 }, ''); } catch (e) { }
+  dirty = restored; drawAll();
+  if (restored) toast('저장하지 않고 나갔던 고른 내용을 다시 불러왔어요. 저장하기를 꼭 눌러 주세요');
   $('meBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 $('other').onclick = () => {
@@ -414,7 +419,7 @@ $('save').onclick = async () => {
     if (r.error === 'closed') { closed = true; document.body.classList.add('closed'); tick(); }
     b.disabled = false; return;
   }
-  dirty = false; showDone(r.savedAt, r.times); drawAll();
+  dirty = false; draftClear(); showDone(r.savedAt, r.times); drawAll();
   $('m2').className = 'msg ok'; $('m2').textContent = '저장했어요!';
   $('done').scrollIntoView({ behavior: 'smooth', block: 'center' });
 };
@@ -425,7 +430,20 @@ function showDone(at, times, loaded) {
   $('done').classList.add('on');
 }
 
-function drawAll() { drawTabs(); drawMap(); drawPicks(); drawRank(); updateSave(); }
+function drawAll() { drawTabs(); drawMap(); drawPicks(); drawRank(); updateSave(); if (me && dirty) draftPut(); }
+// 카톡 등에서 뒤로 가기로 나가도 고른 것이 남게: 이 기기에만 임시로 적어 둠(생일은 안 적음)
+const DK = () => 'winter-seat-draft-' + (me && me.id);
+function draftPut() { try { localStorage.setItem(DK(), JSON.stringify({ picks, rank, at: Date.now() })); } catch (e) { } }
+function draftGet() { try { return JSON.parse(localStorage.getItem(DK()) || 'null'); } catch (e) { return null; } }
+function draftClear() { try { localStorage.removeItem(DK()); } catch (e) { } }
+// 뒤로 가기를 한 번 눌렀을 때 바로 나가지 않고 알려 주기
+let backOnce = 0;
+window.addEventListener('popstate', () => {
+  if (!me || !dirty || Date.now() - backOnce < 4000) return;
+  backOnce = Date.now();
+  try { history.pushState({ stay: 1 }, ''); } catch (e) { }
+  toast('아직 저장하지 않았어요. 나가려면 뒤로 가기를 한 번 더 눌러 주세요');
+});
 window.addEventListener('beforeunload', e => { if (dirty && me) { e.preventDefault(); e.returnValue = ''; } });
 drawAll(); loadRoster();
 </script>
